@@ -1,97 +1,116 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📱 React Native Animated Buttons Demo
 
-# Getting Started
+## 🚀 Overview
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+This project is a **React Native UI demo** showcasing interactive and animated buttons with different behaviors such as:
 
-## Step 1: Start Metro
+* Bottom sheet popup
+* Alert messages
+* Toast notifications
+* Dynamic color animation
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+It demonstrates how to build reusable UI components and handle user interactions effectively.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+## ✨ Features
 
-# OR using Yarn
-yarn start
+### 🔘 Animated Buttons
+
+Custom reusable button component with:
+
+* Press animation (scale + opacity)
+* Smooth user interaction feedback
+* Customizable color and label
+
+---
+
+### 📊 Button Actions
+
+| Button       | Behavior                                 |
+| ------------ | ---------------------------------------- |
+| **Button 1** | Opens a Bottom Sheet                     |
+| **Button 2** | Shows Alert                              |
+| **Button 3** | Displays Toast (Android) / Alert (iOS)   |
+| **Button 4** | Changes to random colors for 3–4 seconds |
+
+---
+
+### 📥 Bottom Sheet
+
+* Slides up from bottom
+* Dismiss on background tap or close button
+* Smooth animation using `Animated API`
+
+---
+
+## 🧱 Project Structure
+
+```
+/components
+  ├── AnimatedButton.js   # Reusable animated button
+  ├── BottomSheet.js      # Custom bottom sheet component
+
+/screens
+  ├── DemoScreen.js       # Main screen showcasing buttons
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🛠️ Technologies Used
 
-### Android
+* React Native
+* React Hooks (`useState`, `useRef`, `useEffect`)
+* Animated API
+* react-native-linear-gradient
 
-```sh
-# Using npm
-npm run android
+---
 
-# OR using Yarn
-yarn android
+## ⚙️ Installation
+
+1. Clone the repository:
+
+```bash
+git clone <your-repo-url>
 ```
 
-### iOS
+2. Install dependencies:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npm install
 ```
 
-Then, and every time you update your native dependencies, run:
+3. Install gradient package:
 
-```sh
-bundle exec pod install
+```bash
+npm install react-native-linear-gradient
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+4. Run the app:
 
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+```bash
+npx react-native run-android
+# or
+npx react-native run-ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 🎨 Key Implementations
 
-## Step 3: Modify your app
+### 1. Animated Button
 
-Now that you have successfully run the app, let's make changes!
+* Uses `Animated.Value` for scale & opacity
+* `Pressable` for handling press events
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### 2. Bottom Sheet
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+* Uses `translateY` animation
+* Controlled via `visible` state
+* Custom overlay without `absoluteFillObject`
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### 3. Random Color Animation
 
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+* Generates random HEX colors
+* Updates every 300ms
+* Stops after ~3.5 seconds
